@@ -1,10 +1,494 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>my first website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSL Central | Cricket News & Reports</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f8;
+    color: #172033;
+}
+
+header {
+    background: #061d36;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: #19d49a;
+}
+
+.logo span {
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #19d49a;
+}
+
+.hero {
+    background: linear-gradient(120deg, #061d36, #087b62);
+    color: white;
+    padding: 75px 7%;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    max-width: 700px;
+}
+
+.hero p {
+    margin-top: 15px;
+    color: #d4e8e2;
+    font-size: 17px;
+}
+
+.hero button {
+    margin-top: 25px;
+    background: #19d49a;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.container {
+    padding: 45px 7%;
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 17px;
+    margin-top: -15px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.stat-card h2 {
+    color: #078765;
+    font-size: 26px;
+}
+
+.stat-card p {
+    color: #687386;
+    margin-top: 7px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.toolbar input,
+.toolbar select {
+    padding: 13px;
+    border: 1px solid #d6dce5;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.news-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #0000000c;
+    transition: 0.3s;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+}
+
+.news-image {
+    height: 155px;
+    background: linear-gradient(120deg, #073c38, #0a9d70);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 43px;
+}
+
+.news-content {
+    padding: 20px;
+}
+
+.category {
+    color: #078765;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.news-content h3 {
+    margin: 12px 0;
+    line-height: 1.4;
+}
+
+.news-content p {
+    color: #657084;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 16px;
+    color: #078765;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.team {
+    background: white;
+    padding: 23px 12px;
+    text-align: center;
+    border-radius: 9px;
+    font-weight: bold;
+    border-bottom: 3px solid #0b9c70;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 500px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+th {
+    background: #062a42;
+    color: white;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+footer {
+    background: #061d36;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+footer p {
+    color: #b9c9d8;
+    margin-top: 8px;
+}
+
+.empty {
+    padding: 25px;
+    color: #657084;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 20px;
+    }
+
+    nav a {
+        margin: 0 9px 0 0;
+    }
+
+    .hero {
+        padding: 55px 22px;
+    }
+
+    .container {
+        padding: 35px 20px;
+    }
+}
+</style>
 </head>
+
 <body>
-<h1>hello world</h1>
-<p>my name is najaf</p>
+
+<header>
+    <div class="logo">PSL <span>CENTRAL</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#news">News</a>
+        <a href="#teams">Teams</a>
+        <a href="#points">Points Table</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>PAKISTAN SUPER LEAGUE</h1>
+    <p>Your destination for cricket news, exclusive reports
+       and PSL 12 updates.</p>
+    <button onclick="document.getElementById('news')
+    .scrollIntoView({behavior:'smooth'})">
+        EXPLORE LATEST NEWS
+    </button>
+</section>
+
+<section class="container">
+    <div class="stats">
+        <div class="stat-card">
+            <h2>12</h2>
+            <p>Upcoming PSL Season</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>8</h2>
+            <p>Franchises</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>44</h2>
+            <p>Scheduled Matches</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>2027</h2>
+            <p>Season Year</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="news">
+    <h2 class="section-title">Latest PSL Reports</h2>
+
+    <div class="toolbar">
+        <input id="search"
+        type="search"
+        placeholder="Search PSL news..."
+        oninput="renderNews()">
+
+        <select id="filter" onchange="renderNews()">
+            <option value="All">All Categories</option>
+            <option value="Players">Players</option>
+            <option value="Teams">Teams</option>
+            <option value="Tournament">Tournament</option>
+        </select>
+    </div>
+
+    <div class="news-grid" id="newsGrid"></div>
+</section>
+
+<section class="container" id="teams">
+    <h2 class="section-title">PSL 12 Teams</h2>
+
+    <div class="teams">
+        <div class="team">Islamabad United</div>
+        <div class="team">Karachi Kings</div>
+        <div class="team">Lahore Qalandars</div>
+        <div class="team">Multan Sultans</div>
+        <div class="team">Peshawar Zalmi</div>
+        <div class="team">Quetta Gladiators</div>
+        <div class="team">Hyderabad Kingsmen</div>
+        <div class="team">Rawalpindiz</div>
+    </div>
+</section>
+
+<section class="container" id="points">
+    <h2 class="section-title">PSL 12 Points Table</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Position</th>
+                    <th>Team</th>
+                    <th>Played</th>
+                    <th>Won</th>
+                    <th>Lost</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+
+            <tbody id="pointsBody"></tbody>
+        </table>
+    </div>
+
+    <p style="margin-top:15px;color:#687386">
+        Official standings will appear here once matches begin.
+    </p>
+</section>
+
+<footer>
+    <h2>PSL CENTRAL</h2>
+    <p>Cricket News | Match Reports | Team Updates</p>
+    <p>© 2026 PSL Central. Independent fan project.</p>
+</footer>
+
+<script>
+
+// NEWS DATABASE
+const news = [
+{
+    title: "David Warner joins Rawalpindiz",
+    category: "Players",
+    date: "26 December 2026",
+    description: "Former Australian opener David Warner has joined Rawalpindiz ahead of PSL 12.",
+    source: "https://www.dawn.com/news/2053483"
+},
+{
+    title: "Karachi Kings retain Hasan Ali",
+    category: "Teams",
+    date: "26 December 2026",
+    description: "Karachi Kings have retained fast bowler Hasan Ali for the upcoming season.",
+    source: "https://www.dawn.com/news/2053483"
+},
+{
+    title: "PSL 12 overseas registration opens",
+    category: "Tournament",
+    date: "15 December 2026",
+    description: "The PCB has opened overseas player registration for PSL 12.",
+    source: "https://www.pcb.com.pk/press-release-detail/hbl-psl-12-overseas-player-registration-opens.html"
+},
+{
+    title: "Mitchell Marsh signs for Hyderabad Kingsmen",
+    category: "Players",
+    date: "25 December 2026",
+    description: "Australia's Mitchell Marsh has signed a multi-year deal with Hyderabad Kingsmen.",
+    source: "https://www.reuters.com/sports/cricket/shorter-psl-season-family-time-lure-marsh-away-ipl-2026-12-25/"
+}
+];
+
+// DISPLAY NEWS
+function renderNews() {
+
+    const search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    const category = document
+        .getElementById("filter").value;
+
+    const filtered = news.filter(item => {
+
+        const matchesSearch =
+            item.title.toLowerCase().includes(search) ||
+            item.description.toLowerCase().includes(search);
+
+        const matchesCategory =
+            category === "All" || item.category === category;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    const grid = document.getElementById("newsGrid");
+
+    if (filtered.length === 0) {
+        grid.innerHTML =
+            '<p class="empty">No reports found.</p>';
+        return;
+    }
+
+    grid.innerHTML = filtered.map(item => `
+        <article class="news-card">
+            <div class="news-image">🏏</div>
+
+            <div class="news-content">
+                <span class="category">${item.category}</span>
+                <h3>${item.title}</h3>
+                <p>${item.description}</p>
+                <p style="margin-top:10px">${item.date}</p>
+
+                <a class="read-more"
+                   href="${item.source}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                   READ FULL REPORT →
+                </a>
+            </div>
+        </article>
+    `).join("");
+}
+
+// INITIAL POINTS TABLE
+const teams = [
+    "Islamabad United",
+    "Karachi Kings",
+    "Lahore Qalandars",
+    "Multan Sultans",
+    "Peshawar Zalmi",
+    "Quetta Gladiators",
+    "Hyderabad Kingsmen",
+    "Rawalpindiz"
+];
+
+document.getElementById("pointsBody").innerHTML =
+    teams.map((team, index) => `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${team}</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+        </tr>
+    `).join("");
+
+renderNews();
+
+</script>
+
 </body>
 </html>
